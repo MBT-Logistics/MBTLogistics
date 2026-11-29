@@ -36,3 +36,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# android app build output (the app is built by GitHub Actions)
+/android-app/.gradle/
+/android-app/build/
+/android-app/app/build/
+/android-app/app/release.keystore
+/android-app/local.properties

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBT Bilty</title>
+<style>
+ *{box-sizing:border-box}
+ body{margin:0;font-family:Roboto,Arial,sans-serif;background:#F2F6F6;color:#1d2b2a}
+ header{background:#fff;padding:22px 18px 16px;text-align:center;border-bottom:4px solid #038C84}
+ header img{max-width:220px;width:70%;height:auto}
+ header p{margin:8px 0 0;color:#5b6b6a;font-size:14px}
+ main{padding:16px;max-width:560px;margin:0 auto}
+ .card{background:#fff;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.08);border-top:5px solid var(--c)}
+ .card h2{margin:0 0 4px;font-size:20px;color:var(--c)}
+ .card .st{font-size:13px;color:#6b7b7a;margin-bottom:14px;min-height:18px}
+ .card .st.bad{color:#B26A00}
+ .row{display:flex;gap:10px;flex-wrap:wrap}
+ button{font:600 16px Roboto,Arial,sans-serif;border-radius:10px;padding:13px 16px;border:2px solid var(--c);background:#fff;color:var(--c);flex:1;min-width:130px}
+ button.go{background:var(--c);color:#fff}
+ button:disabled{opacity:.45}
+ .note{font-size:13px;color:#5b6b6a;line-height:1.5;padding:0 4px}
+ #msg{display:none;background:#FDECEA;color:#B3261E;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="MBT Logistics"><p>Bilty / GR · Register · Statistics</p></header>
+<main>
+ <div id="msg"></div>
+ <div class="card" style="--c:#038C84" data-b="llp">
+  <h2>MBT Logistics LLP</h2><div class="st"></div>
+  <div class="row"><button class="go">Open</button><button class="pick">Load Bilty File</button></div>
+ </div>
+ <div class="card" style="--c:#0B5C8C" data-b="mbt">
+  <h2>MBT Logistics (Prop.)</h2><div class="st"></div>
+  <div class="row"><button class="go">Open</button><button class="pick">Load Bilty File</button></div>
+ </div>
+ <p class="note"><b>First time on this phone:</b> send the bilty HTML files to the phone (for example on WhatsApp), save them, then tap <b>Load Bilty File</b> for each business and choose the file
+  (MBT_LLP_GR_Generator.html for LLP, MBTProp._GR_Generator.html for Prop.). When the bilty file is changed later, load the new file the same way – your GRs stay.</p>
+ <p class="note">GRs, the register and parties come from the website and stay the same as on the computer. In the bilty, the line under <b>Expense &amp; Vendor Sheet</b> shows the sync status.
+  If it asks for the secret key, enter it once in <b>Backup / Tracking → Website Tracking</b>.</p>
+ <p class="note">PDFs, Excel files and backups are saved in <b>Downloads / MBT Bilty</b> and can be shared on WhatsApp straight away. Use the phone's Back button to come back here.</p>
+</main>
+<script>
+ const app=window.MBTApp,msg=document.getElementById('msg');
+ const say=t=>{msg.textContent=t;msg.style.display=t?'block':'none'};
+ function draw(){document.querySelectorAll('.card').forEach(c=>{const b=c.dataset.b,i=app?app.info(b):'',st=c.querySelector('.st');
+  st.textContent=i?'Bilty file loaded on '+i:'Bilty file not loaded yet – tap Load Bilty File';st.classList.toggle('bad',!i);
+  c.querySelector('.go').disabled=!i;c.querySelector('.pick').textContent=i?'Update Bilty File':'Load Bilty File'})}
+ document.querySelectorAll('.card').forEach(c=>{const b=c.dataset.b;
+  c.querySelector('.go').onclick=()=>{location.href=b+'.html'};
+  c.querySelector('.pick').onclick=()=>{say('');if(app)app.pick(b);else say('Open this page in the MBT Bilty app.')}});
+ window.onPicked=(b,ok,m)=>{if(ok){say('');draw()}else if(m)say(m)};
+ draw();
+</script>
+</body>
+</html>
